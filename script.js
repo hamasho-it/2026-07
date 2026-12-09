@@ -1,46 +1,139 @@
 // カサピタ アプリ共通 JavaScript
 document.addEventListener('DOMContentLoaded', () => {
-    // ユーザー情報の読み込み（デフォルト値）
-    const defaultProfile = {
-        name: 'サンプル太郎',
-        birthday: '1995年9月26日',
-        prefecture: 'サンプル県',
-        city: 'サンプル市',
-        email: 'sample_user@example.com'
-    };
+    const LOCATION_PERM_KEY = 'kasapita_location_permission';
 
-    const savedProfile = JSON.parse(localStorage.getItem('kasapita_profile') || 'null') || defaultProfile;
+    // 位置情報「常に許可」モーダルの生成・表示制御
+    const appContainer = document.querySelector('.app-container');
+    let locationModal = null;
 
-    // 名前表示箇所の反映（チェックイン画面・マイページなど）
-    document.querySelectorAll('.js-user-name').forEach(el => {
-        el.textContent = savedProfile.name;
+    function createLocationModal() {
+        if (!appContainer || document.getElementById('location-permission-modal')) return;
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'location-permission-modal';
+        backdrop.className = 'location-modal-backdrop';
+        backdrop.innerHTML = `
+            <div class="location-modal" role="dialog" aria-modal="true" aria-labelledby="loc-modal-title">
+                <div class="location-modal-icon">
+                    <span class="material-symbols-rounded">my_location</span>
+                </div>
+                <div id="loc-modal-title" class="location-modal-title">
+                    位置情報を「常に許可」にしてください
+                </div>
+                <div class="location-modal-desc">
+                    <strong>【なぜ「常に許可」が必要？】</strong><br>
+                    お店を出てスマホをポケットに入れたまま（画面オフ中）でも、<strong>お店から離れたことを自動検知して置き忘れ通知を出すため</strong>にバックグラウンド位置情報を使用します。
+                </div>
+                <div class="location-os-dialog">
+                    <button type="button" class="location-os-option is-recommended" data-perm="always">
+                        ★ 常に許可（推奨・置き忘れ防止ON）
+                    </button>
+                    <button type="button" class="location-os-option" data-perm="while_using">
+                        Appの使用中は許可（画面オフ時は通知不可）
+                    </button>
+                    <button type="button" class="location-os-option" data-perm="deny" style="color: #D9534F;">
+                        許可しない
+                    </button>
+                </div>
+                <p id="loc-modal-feedback" style="font-size: 13px; color: var(--color-danger); min-height: 20px; font-weight: bold;"></p>
+            </div>
+        `;
+        appContainer.appendChild(backdrop);
+        locationModal = backdrop;
+
+        backdrop.querySelectorAll('.location-os-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const choice = btn.getAttribute('data-perm');
+                const feedbackEl = document.getElementById('loc-modal-feedback');
+
+                if (choice === 'always') {
+                    localStorage.setItem(LOCATION_PERM_KEY, 'always');
+                    if ('geolocation' in navigator) {
+                        navigator.geolocation.getCurrentPosition(
+                            () => {},
+                            () => {},
+                            { enableHighAccuracy: true, timeout: 4000 }
+                        );
+                    }
+                    backdrop.classList.remove('is-open');
+                    updateLocationStatusUI();
+                } else {
+                    localStorage.setItem(LOCATION_PERM_KEY, choice);
+                    if (feedbackEl) {
+                        feedbackEl.textContent = '※退店時の自動通知を受け取るには「常に許可」を選択してください。';
+                    }
+                    updateLocationStatusUI();
+                }
+            });
+        });
+    }
+
+    function openLocationModal() {
+        createLocationModal();
+        if (locationModal) {
+            const feedbackEl = document.getElementById('loc-modal-feedback');
+            if (feedbackEl) feedbackEl.textContent = '';
+            locationModal.classList.add('is-open');
+        }
+    }
+
+    function updateLocationStatusUI() {
+        const status = localStorage.getItem(LOCATION_PERM_KEY);
+        const isAlways = status === 'always';
+
+        document.querySelectorAll('.js-location-status-badge').forEach(badge => {
+            if (isAlways) {
+                badge.classList.remove('is-warning');
+                badge.innerHTML = '<span class="material-symbols-rounded" style="font-size:16px;">verified_user</span>位置情報：常に許可（バックグラウンド検知ON）';
+            } else {
+                badge.classList.add('is-warning');
+                badge.innerHTML = '<span class="material-symbols-rounded" style="font-size:16px;">warning</span>位置情報：未設定（タップして「常に許可」にする）';
+            }
+        });
+
+        const radioAlways = document.getElementById('loc-perm-always');
+        const radioWhile = document.getElementById('loc-perm-while');
+        if (radioAlways && radioWhile) {
+            radioAlways.checked = isAlways;
+            radioWhile.checked = !isAlways;
+        }
+    }
+
+    const currentPath = window.location.pathname;
+    const isIndexPage = currentPath.endsWith('index.html') || currentPath.endsWith('/');
+    if (!isIndexPage && localStorage.getItem(LOCATION_PERM_KEY) !== 'always') {
+        openLocationModal();
+    }
+
+    document.querySelectorAll('.js-open-location-modal').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            openLocationModal();
+        });
     });
 
-    // マイページ詳細への反映
-    const mypageBirthday = document.getElementById('mypage-birthday');
-    if (mypageBirthday) mypageBirthday.textContent = savedProfile.birthday;
-
-    const mypageRegion = document.getElementById('mypage-region');
-    if (mypageRegion) mypageRegion.textContent = `${savedProfile.prefecture}${savedProfile.city}`;
-
-    const mypageEmail = document.getElementById('mypage-email');
-    if (mypageEmail) mypageEmail.textContent = savedProfile.email;
-
-    // マイページ編集フォームの初期値セット
-    const editForm = document.getElementById('mypage-edit-form');
-    if (editForm) {
-        const inputName = document.getElementById('edit-name');
-        const inputBirthday = document.getElementById('edit-birthday');
-        const inputPref = document.getElementById('edit-prefecture');
-        const inputCity = document.getElementById('edit-city');
-        const inputEmail = document.getElementById('edit-email');
-
-        if (inputName) inputName.value = savedProfile.name;
-        if (inputBirthday) inputBirthday.value = savedProfile.birthday;
-        if (inputPref) inputPref.value = savedProfile.prefecture;
-        if (inputCity) inputCity.value = savedProfile.city;
-        if (inputEmail) inputEmail.value = savedProfile.email;
+    const radioAlways = document.getElementById('loc-perm-always');
+    const radioWhile = document.getElementById('loc-perm-while');
+    if (radioAlways) {
+        radioAlways.addEventListener('change', () => {
+            if (radioAlways.checked) {
+                localStorage.setItem(LOCATION_PERM_KEY, 'always');
+                updateLocationStatusUI();
+                alert('位置情報を「常に許可」に設定しました。退店時に自動で置き忘れをお知らせします。');
+            }
+        });
     }
+    if (radioWhile) {
+        radioWhile.addEventListener('change', () => {
+            if (radioWhile.checked) {
+                localStorage.setItem(LOCATION_PERM_KEY, 'while_using');
+                updateLocationStatusUI();
+                openLocationModal();
+            }
+        });
+    }
+
+    updateLocationStatusUI();
 
     // 履歴削除ボタン機能
     const btnDeleteHistory = document.getElementById('btn-delete-history');
@@ -59,38 +152,11 @@ document.addEventListener('DOMContentLoaded', () => {
     forms.forEach(form => {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-
-            // マイページ編集フォームの場合は入力内容を保存
-            if (form.id === 'mypage-edit-form') {
-                const updatedProfile = {
-                    name: document.getElementById('edit-name')?.value.trim() || defaultProfile.name,
-                    birthday: document.getElementById('edit-birthday')?.value.trim() || defaultProfile.birthday,
-                    prefecture: document.getElementById('edit-prefecture')?.value.trim() || defaultProfile.prefecture,
-                    city: document.getElementById('edit-city')?.value.trim() || defaultProfile.city,
-                    email: document.getElementById('edit-email')?.value.trim() || defaultProfile.email
-                };
-                localStorage.setItem('kasapita_profile', JSON.stringify(updatedProfile));
-            }
-
-            // 新規登録フォームの場合も名前・地域・メールを保存
-            if (form.id === 'signup-form') {
-                const signupName = document.getElementById('signup-name')?.value.trim() || defaultProfile.name;
-                const signupBirthday = document.getElementById('signup-birthday')?.value.trim() || defaultProfile.birthday;
-                const signupEmail = document.getElementById('signup-email')?.value.trim() || defaultProfile.email;
-                const updatedProfile = {
-                    ...savedProfile,
-                    name: signupName,
-                    birthday: signupBirthday,
-                    email: signupEmail
-                };
-                localStorage.setItem('kasapita_profile', JSON.stringify(updatedProfile));
-            }
-
             const action = form.getAttribute('action');
             if (action) {
                 window.location.href = action;
             } else {
-                alert('処理を完了しました。');
+                alert('送信を完了しました。');
             }
         });
     });

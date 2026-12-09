@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>カサピタ - カサピタ</title>
+    <title>安心スポット - カサピタ</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
     <link rel="stylesheet" href="./style.css">
     
@@ -13,15 +13,29 @@
         
         <header class="app-header">
             <div style="width:76px;"></div>
-            <h1>カサピタ</h1>
+            <h1>安心スポット</h1>
             <a href="./settings.html" class="icon-settings" aria-label="設定"><span class="material-symbols-rounded">settings</span></a>
         </header>
         
         <main class="app-content">
             
     <div style="width: 100%;">
+        <div class="spot-info-banner">
+            <div class="spot-info-banner-title">
+                <span class="material-symbols-rounded">umbrella</span>
+                安心スポットとは？
+            </div>
+            <p class="spot-info-banner-text">
+                当アプリ「カサピタ」と連携している店舗（<strong>NFCタグやBluetoothビーコンの設置協力済みの店舗</strong>）のことです。対象店舗を検索して利用することで、退店時に自動で通知が届き、<strong>傘の置き忘れを防止</strong>できます。
+            </p>
+            <div class="spot-device-tags">
+                <span class="spot-device-tag"><span class="material-symbols-rounded" style="font-size:15px;">nfc</span>卓上NFC設置済み</span>
+                <span class="spot-device-tag"><span class="material-symbols-rounded" style="font-size:15px;">bluetooth_searching</span>Bluetoothビーコン連携</span>
+            </div>
+        </div>
+
         <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-            <input type="text" class="form-control" value="雨の日安心スポット検索" style="flex: 1;">
+            <input type="text" class="form-control" value="" placeholder="連携店舗（安心スポット）を検索" style="flex: 1;">
             <a href="./history_list.html" class="btn btn-secondary" style="width: auto; padding: 10px 16px; margin: 0; font-size: 16px;">履歴</a>
         </div>
 
@@ -31,6 +45,7 @@
                 <div class="card-title" style="font-size: 17px; margin-bottom: 4px;">サンプルカフェ 桜通り店</div>
                 <div class="card-desc" style="font-size: 15px;">住所：サンプル町1-1</div>
                 <div class="card-desc" style="font-size: 15px;">置ける本数：10本</div>
+                <div style="font-size: 13px; color: var(--color-main-dark); font-weight: bold; margin-top: 2px;">連携設備：NFC・Bluetoothビーコン設置済み</div>
                 <a href="./route_guidance.html" class="btn" style="min-height: 44px; padding: 8px; margin-top: 8px; font-size: 16px;">案内開始</a>
             </div>
         </div>
@@ -41,6 +56,7 @@
                 <div class="card-title" style="font-size: 17px; margin-bottom: 4px;">サンプル喫茶 中央店</div>
                 <div class="card-desc" style="font-size: 15px;">住所：サンプル町2-2</div>
                 <div class="card-desc" style="font-size: 15px;">置ける本数：15本</div>
+                <div style="font-size: 13px; color: var(--color-main-dark); font-weight: bold; margin-top: 2px;">連携設備：NFC・Bluetoothビーコン設置済み</div>
                 <a href="./route_guidance.html" class="btn" style="min-height: 44px; padding: 8px; margin-top: 8px; font-size: 16px;">案内開始</a>
             </div>
         </div>
@@ -51,6 +67,7 @@
                 <div class="card-title" style="font-size: 17px; margin-bottom: 4px;">サンプルベーカリー 駅前店</div>
                 <div class="card-desc" style="font-size: 15px;">住所：サンプル町3-3</div>
                 <div class="card-desc" style="font-size: 15px;">置ける本数：8本</div>
+                <div style="font-size: 13px; color: var(--color-main-dark); font-weight: bold; margin-top: 2px;">連携設備：NFC・Bluetoothビーコン設置済み</div>
                 <a href="./route_guidance.html" class="btn" style="min-height: 44px; padding: 8px; margin-top: 8px; font-size: 16px;">案内開始</a>
             </div>
         </div>

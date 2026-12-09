@@ -360,3 +360,183 @@ body {
   font-size: 16px;
   color: var(--color-text);
 }
+
+/* 位置情報「常に許可」モーダル・バッジ */
+.location-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(25, 38, 46, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.location-modal-backdrop.is-open {
+  display: flex;
+}
+
+.location-modal {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-surface);
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  text-align: center;
+  border-top: 6px solid var(--color-main);
+}
+
+.location-modal-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--color-sub-btn);
+  color: var(--color-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.location-modal-icon .material-symbols-rounded {
+  font-size: 32px;
+}
+
+.location-modal-title {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--color-main);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.location-modal-desc {
+  font-size: 15px;
+  color: var(--color-text);
+  line-height: 1.6;
+  text-align: left;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.location-os-dialog {
+  background-color: #F2F4F7;
+  border: 1px solid #D0D7DE;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.location-os-option {
+  display: block;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-bottom: 1px solid #D0D7DE;
+  background: transparent;
+  font-size: 15px;
+  color: #007AFF;
+  cursor: pointer;
+}
+
+.location-os-option:last-child {
+  border-bottom: none;
+}
+
+.location-os-option.is-recommended {
+  background-color: rgba(244, 194, 67, 0.26);
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+.location-os-option.is-recommended:active {
+  background-color: var(--color-accent);
+}
+
+.location-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-main);
+}
+
+.location-status-pill.is-warning {
+  background-color: #FFF4E5;
+  border-color: #F4C243;
+  color: #8A5300;
+}
+
+/* 安心スポット説明カード・バッジ */
+.spot-info-banner {
+  width: 100%;
+  background-color: #EDF6F7;
+  border: 1px solid #B8DCE0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.spot-info-banner-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--color-main-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.spot-info-banner-text {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.spot-device-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.spot-device-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--color-surface);
+  color: var(--color-main-dark);
+  border: 1px solid #B8DCE0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* 店舗詳細リンク（カード内テキストリンク） */
+.link-shop-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--color-main);
+  font-weight: bold;
+  text-decoration: underline;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.link-shop-detail:active {
+  color: var(--color-main-dark);
+}

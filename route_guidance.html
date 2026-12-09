@@ -13,7 +13,7 @@
     <div class="app-container">
         
         <header class="app-header">
-            <div style="width:76px;"></div>
+            <a href="./checkin.html" class="btn-back"><span class="material-symbols-rounded">arrow_back</span>戻る</a>
             <h1>カサピタ</h1>
             <div style="width:76px;"></div>
         </header>
@@ -21,15 +21,18 @@
         <main class="app-content">
             
     <div style="width: 100%; height: 100%; display: flex; flex-direction: column;">
-        <div class="card" style="background: var(--color-main); color: var(--color-text-inverse); border: none; padding: 12px; font-size: 16px; font-weight: bold; text-align: center; margin-bottom: 12px; flex-shrink: 0;">
+        <div class="card" style="background: var(--color-main); color: var(--color-text-inverse); border: none; padding: 10px 12px; font-size: 16px; font-weight: bold; text-align: center; margin-bottom: 10px; flex-shrink: 0;">
             ルート案内中：サンプルカフェ 桜通り店へ
+            <div style="font-size: 12px; font-weight: normal; opacity: 0.92; margin-top: 2px;">
+                📡 GPS位置情報（常に許可）で現在地と移動経路を取得中
+            </div>
         </div>
         
-        <div style="flex: 1; min-height: 210px; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border);">
+        <div style="flex: 1; min-height: 200px; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border);">
             <div id="leaflet-guidance-map" style="width: 100%; height: 100%; z-index: 1;"></div>
         </div>
 
-        <div class="card" style="margin-top: 12px; margin-bottom: 4px; display: flex; gap: 12px; align-items: center; text-align: left; flex-shrink: 0;">
+        <div class="card" style="margin-top: 10px; margin-bottom: 4px; display: flex; gap: 12px; align-items: center; text-align: left; flex-shrink: 0;">
             <img src="./images/shop_photo1.png" alt="店舗写真" class="img-placeholder" style="width: 72px; height: 72px; margin: 0; flex-shrink: 0;">
             <div style="flex: 1; min-width: 0;">
                 <div class="card-title" style="font-size: 17px; margin-bottom: 4px;">サンプルカフェ 桜通り店</div>
@@ -40,7 +43,7 @@
             </div>
         </div>
 
-        <a href="./route_end.html" class="btn btn-secondary" style="margin-top: 10px; margin-bottom: 0; flex-shrink: 0;">案内終了</a>
+        <a href="./route_end.html" class="btn btn-secondary" style="margin-top: 8px; margin-bottom: 0; flex-shrink: 0;">案内終了</a>
     </div>
     
         </main>
@@ -74,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const startPos = [35.679000, 139.765000];
     const endPos = [35.681236, 139.767125];
 
-    L.marker(startPos).addTo(map).bindPopup('現在地');
+    L.circle(startPos, { color: '#489DA8', fillColor: '#489DA8', fillOpacity: 0.2, radius: 45 }).addTo(map);
+    L.marker(startPos).addTo(map).bindPopup('現在地（GPS位置情報で案内中）');
     L.marker(endPos).addTo(map).bindPopup('目的地: サンプルカフェ 桜通り店');
 
     const route = L.polyline([startPos, [35.680000, 139.766000], endPos], { color: '#489DA8', weight: 6, opacity: 0.9 }).addTo(map);

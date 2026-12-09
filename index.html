@@ -13,15 +13,31 @@
         
         <main class="app-content">
             
-    <div style="text-align: center; margin-top: 36px; width: 100%;">
-        <h1 style="font-size: 32px; font-weight: bold; color: var(--color-main); margin-bottom: 16px;">カサピタ</h1>
-        <img src="./images/app_logo.png" alt="アプリのロゴ" class="img-placeholder" style="width: 200px; height: 80px;">
-        <p style="font-size: 16px; color: var(--color-text-sub); margin: 28px 0; line-height: 1.7; padding: 0 10px;">
-            飲食店の卓上NFCと空間ビーコンを活用し、退店時のスマホ通知でマイ傘の置忘れを自動防止するシステム
+    <div style="text-align: center; margin-top: 28px; width: 100%;">
+        <h1 style="font-size: 32px; font-weight: bold; color: var(--color-main); margin-bottom: 12px;">カサピタ</h1>
+        <img src="./images/app_logo.png" alt="アプリのロゴ" class="img-placeholder" style="width: 190px; height: 76px;">
+        <p style="font-size: 16px; color: var(--color-text-sub); margin: 20px 0 16px; line-height: 1.65; padding: 0 8px;">
+            飲食店の卓上NFCと位置情報・空間ビーコンを活用し、退店時のスマホ通知でマイ傘の置忘れを自動防止するシステム
         </p>
-        <div style="margin-top: 36px;">
-            <a href="./signup.html" class="btn">新規登録</a>
-            <a href="./login.html" class="btn btn-secondary">ログイン</a>
+
+        <div class="card" style="text-align: left; margin-bottom: 20px;">
+            <div class="card-title" style="font-size: 16px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-symbols-rounded">my_location</span>
+                位置情報「常に許可」の仕組み
+            </div>
+            <p class="card-desc" style="font-size: 14px; line-height: 1.55;">
+                アプリを閉じている間もお店からの移動（退店）を自動検知して通知するため、位置情報は<strong>「常に許可」</strong>に設定してご利用ください。
+            </p>
+            <div style="margin-top: 10px; text-align: center;">
+                <button type="button" class="location-status-pill js-location-status-badge js-open-location-modal">
+                    位置情報：未設定（タップして「常に許可」にする）
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+            <a href="./map.html" class="btn">はじめる（マップを開く）</a>
+            <a href="./checkin.html" class="btn btn-secondary">すぐにチェックインする</a>
         </div>
     </div>
     
